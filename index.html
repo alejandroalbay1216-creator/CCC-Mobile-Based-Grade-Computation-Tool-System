@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Mobile-first College Grade Computation Tool using 30% Prelim, 30% Midterm, and 40% Final criteria." />
+  <meta name="author" content="Alejandro A. Albay" />
+  <title>GradePulse — College Grade Calculator (30/30/40)</title>
+  <link rel="icon" type="image/png" href="City-College-of-Calamba.png" />
+  <link rel="apple-touch-icon" href="City-College-of-Calamba.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top App Header -->
+    <header class="app-header">
+      <div class="brand">
+        <img src="City-College-of-Calamba.png" alt="City College of Calamba Logo" class="brand-icon" />
+        <div>
+          <h1 class="brand-title">GradePulse • CCC</h1>
+          <p class="brand-subtitle">City College of Calamba • 30% / 30% / 40%</p>
+        </div>
+      </div>
+      <button type="button" id="themeToggle" class="icon-btn" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg id="themeIconSun" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg id="themeIconMoon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Main Scrollable Viewport -->
+    <main class="app-main">
+      <!-- TAB 1: COMPUTE -->
+      <section id="tab-compute" class="tab-panel active" aria-labelledby="nav-compute">
+        <!-- Hero Score Card -->
+        <div class="hero-card">
+          <div class="hero-top">
+            <div class="ring-wrap">
+              <svg class="progress-ring" viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-track" cx="60" cy="60" r="50"></circle>
+                <circle id="heroRingProgress" class="ring-fill" cx="60" cy="60" r="50"></circle>
+              </svg>
+              <div class="ring-center">
+                <span id="heroTotalGrade" class="ring-value">--</span>
+                <span class="ring-unit">%</span>
+              </div>
+            </div>
+
+            <div class="hero-meta">
+              <span id="heroStatusBadge" class="status-badge neutral">Enter Grades</span>
+              <div class="eq-primary">
+                <span class="eq-label" id="heroPrimaryLabel">CCC Equivalent</span>
+                <strong id="heroPrimaryValue" class="eq-value">--</strong>
+              </div>
+              <div class="eq-secondary" id="heroSecondaryText">
+                Passing mark: 60%
+              </div>
+            </div>
+          </div>
+
+          <!-- Stacked Weight Contribution Bar -->
+          <div class="weight-bar-section">
+            <div class="weight-bar-header">
+              <span>Weighted Breakdown</span>
+              <span id="heroFormulaSum">0.00 + 0.00 + 0.00</span>
+            </div>
+            <div class="weight-bar" role="img" aria-label="Grade contribution bar">
+              <div id="barPrelim" class="bar-seg prelim" style="width: 0%"></div>
+              <div id="barMidterm" class="bar-seg midterm" style="width: 0%"></div>
+              <div id="barFinal" class="bar-seg final" style="width: 0%"></div>
+            </div>
+            <div class="weight-pills">
+              <div class="w-pill">
+                <span class="dot prelim"></span>
+                <span>Prelim (30%): <strong id="wPrelim">0.00</strong></span>
+              </div>
+              <div class="w-pill">
+                <span class="dot midterm"></span>
+                <span>Midterm (30%): <strong id="wMidterm">0.00</strong></span>
+              </div>
+              <div class="w-pill">
+                <span class="dot final"></span>
+                <span>Final (40%): <strong id="wFinal">0.00</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Period Inputs -->
+        <div class="period-list">
+          <!-- Prelim Card -->
+          <article class="period-card" data-period="prelim">
+            <div class="period-header">
+              <div>
+                <span class="period-tag prelim">30% Weight</span>
+                <h2 class="period-title">Prelim Grade</h2>
+              </div>
+              <div class="input-stepper">
+                <button type="button" class="step-btn" data-step="-1" data-target="prelimInput" aria-label="Decrease Prelim">−</button>
+                <input type="number" id="prelimInput" class="grade-input" min="0" max="100" step="0.01" inputmode="decimal" placeholder="0–100" aria-label="Prelim Grade" />
+                <button type="button" class="step-btn" data-step="1" data-target="prelimInput" aria-label="Increase Prelim">+</button>
+              </div>
+            </div>
+            <input type="range" id="prelimSlider" class="grade-slider prelim" min="0" max="100" step="1" value="0" aria-label="Prelim Grade Slider" />
+            <div class="period-footer">
+              <button type="button" class="link-btn toggle-sub" data-period="prelim">Activities (20% / 40% / 40%) ▾</button>
+              <span class="contrib-chip">Contributes <strong id="prelimContribText">0.00</strong> pts</span>
+            </div>
+            <div class="sub-drawer hidden" id="sub-prelim"></div>
+          </article>
+
+          <!-- Midterm Card -->
+          <article class="period-card" data-period="midterm">
+            <div class="period-header">
+              <div>
+                <span class="period-tag midterm">30% Weight</span>
+                <h2 class="period-title">Midterm Grade</h2>
+              </div>
+              <div class="input-stepper">
+                <button type="button" class="step-btn" data-step="-1" data-target="midtermInput" aria-label="Decrease Midterm">−</button>
+                <input type="number" id="midtermInput" class="grade-input" min="0" max="100" step="0.01" inputmode="decimal" placeholder="0–100" aria-label="Midterm Grade" />
+                <button type="button" class="step-btn" data-step="1" data-target="midtermInput" aria-label="Increase Midterm">+</button>
+              </div>
+            </div>
+            <input type="range" id="midtermSlider" class="grade-slider midterm" min="0" max="100" step="1" value="0" aria-label="Midterm Grade Slider" />
+            <div class="period-footer">
+              <button type="button" class="link-btn toggle-sub" data-period="midterm">Activities (20% / 40% / 40%) ▾</button>
+              <span class="contrib-chip">Contributes <strong id="midtermContribText">0.00</strong> pts</span>
+            </div>
+            <div class="sub-drawer hidden" id="sub-midterm"></div>
+          </article>
+
+          <!-- Final Card -->
+          <article class="period-card" data-period="final">
+            <div class="period-header">
+              <div>
+                <span class="period-tag final">40% Weight</span>
+                <h2 class="period-title">Final Grade</h2>
+              </div>
+              <div class="input-stepper">
+                <button type="button" class="step-btn" data-step="-1" data-target="finalInput" aria-label="Decrease Final">−</button>
+                <input type="number" id="finalInput" class="grade-input" min="0" max="100" step="0.01" inputmode="decimal" placeholder="0–100" aria-label="Final Grade" />
+                <button type="button" class="step-btn" data-step="1" data-target="finalInput" aria-label="Increase Final">+</button>
+              </div>
+            </div>
+            <input type="range" id="finalSlider" class="grade-slider final" min="0" max="100" step="1" value="0" aria-label="Final Grade Slider" />
+            <div class="period-footer">
+              <button type="button" class="link-btn toggle-sub" data-period="final">Activities (20% / 40% / 40%) ▾</button>
+              <span class="contrib-chip">Contributes <strong id="finalContribText">0.00</strong> pts</span>
+            </div>
+            <div class="sub-drawer hidden" id="sub-final"></div>
+          </article>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-row">
+          <button type="button" id="clearComputeBtn" class="btn btn-secondary">Clear</button>
+          <button type="button" id="openSaveModalBtn" class="btn btn-primary" disabled>Save to Subjects</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: SUBJECTS & GWA -->
+      <section id="tab-subjects" class="tab-panel" aria-labelledby="nav-subjects">
+        <div class="gwa-banner">
+          <div class="gwa-main">
+            <span class="gwa-label">Semester GWA</span>
+            <strong id="gwaPhValue" class="gwa-value">--</strong>
+            <span id="gwaPercentSub" class="gwa-sub">0.00% Avg • 0 Units</span>
+          </div>
+          <div class="gwa-stats">
+            <div class="gwa-stat">
+              <span class="stat-num" id="gwaPassedCount">0</span>
+              <span class="stat-lbl">Passed</span>
+            </div>
+            <div class="gwa-stat">
+              <span class="stat-num" id="gwaFailedCount">0</span>
+              <span class="stat-lbl">Failed</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-toolbar">
+          <h2 class="section-heading">Enrolled Courses</h2>
+          <div class="toolbar-actions">
+            <button type="button" id="loadSampleBtn" class="btn btn-ghost btn-sm">Sample</button>
+            <button type="button" id="addSubjectDirectBtn" class="btn btn-primary btn-sm">+ Add Course</button>
+          </div>
+        </div>
+
+        <div id="subjectsList" class="subjects-list"></div>
+      </section>
+
+      <!-- TAB 3: WHAT-IF / TARGET -->
+      <section id="tab-whatif" class="tab-panel" aria-labelledby="nav-whatif">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="card-title">Final Grade Target Estimator</h2>
+              <p class="card-desc">Find out what score you need in Finals (40%) to hit your target grade.</p>
+            </div>
+            <button type="button" id="syncFromComputeBtn" class="btn btn-ghost btn-sm">Use Current</button>
+          </div>
+
+          <div class="whatif-grid">
+            <div class="field-group">
+              <label for="wiPrelim">Prelim Grade (30%)</label>
+              <input type="number" id="wiPrelim" min="0" max="100" step="0.01" inputmode="decimal" placeholder="e.g. 82" />
+            </div>
+            <div class="field-group">
+              <label for="wiMidterm">Midterm Grade (30%)</label>
+              <input type="number" id="wiMidterm" min="0" max="100" step="0.01" inputmode="decimal" placeholder="e.g. 84" />
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="wiTarget">Target Semestral Grade (%)</label>
+            <div class="chip-row" id="targetPresets">
+              <button type="button" class="preset-chip active" data-target="60">60% Pass (3)</button>
+              <button type="button" class="preset-chip" data-target="70">70% (2.5)</button>
+              <button type="button" class="preset-chip" data-target="80">80% (2)</button>
+              <button type="button" class="preset-chip" data-target="88">88% (1.5)</button>
+              <button type="button" class="preset-chip" data-target="96">96% (1)</button>
+            </div>
+            <input type="number" id="wiTarget" min="0" max="100" step="0.01" inputmode="decimal" value="60" />
+          </div>
+        </div>
+
+        <div id="whatifResultCard" class="whatif-result-card">
+          <span class="wi-res-label">Required Final Grade (40%)</span>
+          <div id="wiRequiredScore" class="wi-res-score">--</div>
+          <p id="wiMessage" class="wi-res-msg">Enter your Prelim and Midterm grades above to calculate.</p>
+          <div class="wi-meta-grid">
+            <div class="wi-meta-box">
+              <span>Current Standing (60%)</span>
+              <strong id="wiStanding">0.00 / 60</strong>
+            </div>
+            <div class="wi-meta-box">
+              <span>Max Possible Grade</span>
+              <strong id="wiMaxPossible">--</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: SCALE & SETTINGS -->
+      <section id="tab-scale" class="tab-panel" aria-labelledby="nav-scale">
+        <div class="card">
+          <h2 class="card-title">Computation Criteria</h2>
+          <p class="card-desc">Official semestral rating formula applied across all calculations:</p>
+          <div class="formula-box">
+            <code>Final Rating = (Prelim × 0.30) + (Midterm × 0.30) + (Final × 0.40)</code>
+          </div>
+          <div class="criteria-bars">
+            <div class="c-pill prelim">Prelim <strong>30%</strong></div>
+            <div class="c-pill midterm">Midterm <strong>30%</strong></div>
+            <div class="c-pill final">Final <strong>40%</strong></div>
+          </div>
+          <p class="card-desc mt-16">Per-term activity breakdown:</p>
+          <div class="formula-box">
+            <code>Term Grade = (Auxiliary × 0.20) + (Minor Activity × 0.40) + (Major Activity × 0.40)</code>
+          </div>
+          <div class="criteria-bars">
+            <div class="c-pill aux">Auxiliary <strong>20%</strong></div>
+            <div class="c-pill minor">Minor <strong>40%</strong></div>
+            <div class="c-pill major">Major <strong>40%</strong></div>
+          </div>
+          <p class="card-desc mt-16"><strong>Note:</strong> Term grades are rounded to the nearest whole number (City College of Calamba rule).</p>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Official Passing Standard</h2>
+          <div class="setting-row">
+            <div>
+              <span class="setting-label">Passing Grade (Fixed)</span>
+              <p class="setting-hint">City College of Calamba official passing mark (Grade 3)</p>
+            </div>
+            <span class="preset-chip active" aria-label="Fixed passing grade 60%">60% (Locked)</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">City College of Calamba Grading System</h2>
+          <div class="scale-table-wrap">
+            <table class="scale-table">
+              <thead>
+                <tr>
+                  <th>Percentage</th>
+                  <th>CCC Grade</th>
+                  <th>Remarks</th>
+                </tr>
+              </thead>
+              <tbody id="scaleTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <footer class="app-credit">
+          Developed by <strong>Alejandro A. Albay</strong> • City College of Calamba
+        </footer>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Navigation -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button type="button" id="nav-compute" class="nav-item active" data-tab="compute">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="4" y="2" width="16" height="20" rx="2"></rect>
+          <line x1="8" y1="6" x2="16" y2="6"></line>
+          <line x1="8" y1="11" x2="10" y2="11"></line>
+          <line x1="14" y1="11" x2="16" y2="11"></line>
+          <line x1="8" y1="15" x2="10" y2="15"></line>
+          <line x1="14" y1="15" x2="16" y2="15"></line>
+        </svg>
+        <span>Compute</span>
+      </button>
+      <button type="button" id="nav-subjects" class="nav-item" data-tab="subjects">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>Subjects</span>
+      </button>
+      <button type="button" id="nav-whatif" class="nav-item" data-tab="whatif">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <circle cx="12" cy="12" r="6"></circle>
+          <circle cx="12" cy="12" r="2"></circle>
+        </svg>
+        <span>What-If</span>
+      </button>
+      <button type="button" id="nav-scale" class="nav-item" data-tab="scale">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 20V10"></path>
+          <path d="M18 20V4"></path>
+          <path d="M6 20v-4"></path>
+        </svg>
+        <span>Scale</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Bottom Sheet Modal for Adding/Editing a Subject -->
+  <div id="subjectModalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 id="modalTitle">Save Course Grade</h3>
+        <button type="button" id="closeModalBtn" class="icon-btn-sm" aria-label="Close">✕</button>
+      </div>
+      <form id="subjectForm" class="sheet-form">
+        <input type="hidden" id="editSubjectId" value="" />
+        <div class="whatif-grid">
+          <div class="field-group">
+            <label for="subCodeInput">Course Code / Name</label>
+            <input type="text" id="subCodeInput" required maxlength="40" placeholder="e.g. CS 101 - Intro to Computing" />
+          </div>
+          <div class="field-group">
+            <label for="subUnitsInput">Units</label>
+            <input type="number" id="subUnitsInput" required min="0.5" max="12" step="0.5" inputmode="decimal" value="3" />
+          </div>
+        </div>
+        <div class="three-col-grid">
+          <div class="field-group">
+            <label for="subPrelimInput">Prelim (30%)</label>
+            <input type="number" id="subPrelimInput" required min="0" max="100" step="0.01" inputmode="decimal" />
+          </div>
+          <div class="field-group">
+            <label for="subMidtermInput">Midterm (30%)</label>
+            <input type="number" id="subMidtermInput" required min="0" max="100" step="0.01" inputmode="decimal" />
+          </div>
+          <div class="field-group">
+            <label for="subFinalInput">Final (40%)</label>
+            <input type="number" id="subFinalInput" required min="0" max="100" step="0.01" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="sheet-preview" id="modalPreview">Computed Grade: --</div>
+        <button type="submit" class="btn btn-primary btn-block">Save Course</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="js/gradeEngine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "GradePulse — College Grade Calculator",
+  "short_name": "GradePulse",
+  "description": "Mobile-first College Grade Computation Tool (30% Prelim, 30% Midterm, 40% Final).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#4f46e5",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./City-College-of-Calamba.png",
+      "sizes": "300x300",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
